@@ -4,10 +4,14 @@ import dotenv from "dotenv";
 import { VectorStoreIndex, Settings } from "llamaindex";
 import { OpenAI } from "@llamaindex/openai";
 import { SimpleDirectoryReader } from "@llamaindex/readers/directory";
+import cors from "cors";
 
 dotenv.config();
 
 const app = express();
+app.use(cors({
+  origin: "https://insightstream-ai-frontend-vmao.onrender.com"
+}));
 app.use(express.json());
 
 // Setup Multer to store uploaded files in 'uploads/'
