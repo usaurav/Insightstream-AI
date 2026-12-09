@@ -42,29 +42,50 @@ app.post("/api/upload", upload.single("file"), async (req, res) => {
 // STEP 4: Dynamic OpenRouter Chat Route
 // ==========================================
 app.post("/api/chat", async (req, res) => {
-  const { question, isComplex } = req.body;
-
-  if (!globalIndex) {
-    return res.status(400).json({ error: "Please upload a PDF first." });
-  }
-
-  // Dynamically configure model based on flag
-  Settings.llm = new OpenAI({
-    model: isComplex ? "openai/gpt-4o" : "openai/gpt-4o-mini",
-    apiKey: process.env.OPENROUTER_API_KEY,
-    additionalSessionOptions: {
-      baseURL: "https://openrouter.ai/api/v1",
-    },
-  });
-
   try {
-    const queryEngine = globalIndex.asQueryEngine();
-    const response = await queryEngine.query({ query: question });
+    const { question, isComplex } = req.body;
 
-    res.json({ answer: response.response });
+    if (!question || typeof question !== "string") {
+      return res.status(400).json({
+        error: "Please enter a valid question."
+      });
+    }
+
+    if (!globalIndex) {
+      return res.status(400).json({
+        error: "Please upload a PDF first."
+      });
+    }
+
+    if (!process.env.OPENROUTER_API_KEY) {
+      return res.status(500).json({
+        error: "OpenRouter API key is missing."
+      });
+    }
+
+    Settings.llm = new OpenAI({
+      model: isComplex ? "openai/gpt-4o" : "openai/gpt-4o-mini",
+      apiKey: process.env.OPENROUTER_API_KEY,
+      additionalSessionOptions: {
+        baseURL: "https://openrouter.ai/api/v1",
+      },
+    });
+
+    const queryEngine = globalIndex.asQueryEngine();
+    const response = await queryEngine.query({
+      query: question
+    });
+
+    return res.json({
+      answer: response.response
+    });
+
   } catch (error) {
     console.error("Chat error:", error);
-    res.status(500).json({ error: "Failed to query document." });
+
+    return res.status(500).json({
+      error: "Failed to generate answer. Check backend logs."
+    });
   }
 });
 
