@@ -4,11 +4,13 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "tsx server.ts",
-    "build": "tsc -b && vite build",
-    "lint": "oxlint",
-    "preview": "vite preview"
-  },
+   "scripts": {
+  "dev": "tsx server.ts",
+  "start": "tsx server.ts",
+  "build": "tsc -b && vite build",
+  "lint": "oxlint",
+  "preview": "vite preview"
+},
   "dependencies": {
     "@llamaindex/openai": "^0.4.22",
     "@llamaindex/readers": "^3.1.21",
