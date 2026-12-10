@@ -45,11 +45,17 @@ app.post("/api/upload", upload.single("file"), async (req, res) => {
     const documents = await reader.loadData({ directoryPath: "./uploads" });
 
     // Parse, chunk, and embed documents into a vector index
+    
     console.log("Starting vector indexing...");
+
+    console.time("PDF_INDEXING_TIME");
 
     globalIndex = await VectorStoreIndex.fromDocuments(documents);
 
+    console.timeEnd("PDF_INDEXING_TIME");
+
     console.log("Vector indexing completed successfully!");
+
     
     res.json({ message: "PDF successfully chunked and indexed!" });
   } catch (error) {
