@@ -1,12 +1,21 @@
+import { OpenAI, OpenAIEmbedding } from "@llamaindex/openai";
 import express from "express";
 import multer from "multer";
 import dotenv from "dotenv";
 import { VectorStoreIndex, Settings } from "llamaindex";
-import { OpenAI } from "@llamaindex/openai";
 import { SimpleDirectoryReader } from "@llamaindex/readers/directory";
 import cors from "cors";
 
 dotenv.config();
+if (!process.env.OPENROUTER_API_KEY) {
+  throw new Error("OPENROUTER_API_KEY is missing");
+}
+
+Settings.embedModel = new OpenAIEmbedding({
+  model: "openai/text-embedding-3-small",
+  apiKey: process.env.OPENROUTER_API_KEY,
+  baseURL: "https://openrouter.ai/api/v1",
+});
 
 const app = express();
 app.use(cors({
