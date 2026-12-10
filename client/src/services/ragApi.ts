@@ -4,7 +4,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 export const ragApi = createApi({
   reducerPath: 'ragApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: 'https://insightstream-ai-zjl2.onrender.com/api/',
+    baseUrl: 'https://insightstream-ai-zj12.onrender.com/api/',
   }),
   endpoints: (builder) => ({
     uploadPdf: builder.mutation<{ message: string }, File>({
