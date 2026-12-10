@@ -37,6 +37,9 @@ let globalIndex: VectorStoreIndex | null = null;
 // STEP 3: PDF Document Ingestion Route
 // ==========================================
 app.post("/api/upload", upload.single("file"), async (req, res) => {
+  console.log("PDF UPLOAD ROUTE REACHED");
+  console.log("Uploaded file:", req.file?.originalname);
+  console.log("File size:", req.file?.size);
   try {
     const reader = new SimpleDirectoryReader();
     const documents = await reader.loadData({ directoryPath: "./uploads" });
@@ -47,8 +50,7 @@ app.post("/api/upload", upload.single("file"), async (req, res) => {
     globalIndex = await VectorStoreIndex.fromDocuments(documents);
 
     console.log("Vector indexing completed successfully!");
-
-
+    
     res.json({ message: "PDF successfully chunked and indexed!" });
   } catch (error) {
     console.error("Upload error:", error);
