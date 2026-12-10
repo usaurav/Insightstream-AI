@@ -82,12 +82,14 @@ app.post("/api/chat", async (req, res) => {
     }
 
     Settings.llm = new OpenAI({
-      model: isComplex ? "openai/gpt-4o" : "openai/gpt-4o-mini",
-      apiKey: process.env.OPENROUTER_API_KEY,
-      additionalSessionOptions: {
-        baseURL: "https://openrouter.ai/api/v1",
-      },
-    });
+    model: isComplex ? "openai/gpt-4o" : "openai/gpt-4o-mini",
+    apiKey: process.env.OPENROUTER_API_KEY,
+    maxTokens: 2048,
+    additionalSessionOptions: {
+    baseURL: "https://openrouter.ai/api/v1",
+  },
+});
+
 
     const queryEngine = globalIndex.asQueryEngine();
     const response = await queryEngine.query({
